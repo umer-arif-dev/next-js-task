@@ -157,30 +157,34 @@ Sellers can manage their ads and make budget adjustments directly through the ap
   ];
 
   return (
-    <div className="flex flex-col items-center gap-[2rem] mx-auto w-full max-w-7xl my-10">
-      <h1 className="text-center font-bold text-2xl mb-[2rem]">FAQS</h1>
+   
 
-      {faqs.map((faq, index) => (
-        <div key={index} className="w-full px-[2rem]">
-          {/* Show paragraph if this is open */}
-          {openIndex === index && (
-            <div className="bg-gray-100 p-4 rounded-lg shadow-lg text-gray-700 mb-2 whitespace-pre-line">
-              <h2 className="font-bold mb-2">{faq.question}</h2>
-              <p>{faq.answer}</p>
-            </div>
-          )}
 
-          <select
-            className="bg-[#ffffff] p-[1rem] rounded-lg shadow-lg border border-gray-200 w-full"
-            onFocus={() => setOpenIndex(index)}
-            onBlur={() => setOpenIndex(null)}
-            value={faq.question}
-            onChange={() => {}}
-          >
-            <option>{faq.question}</option>
-          </select>
+    <div className="flex flex-col items-center gap-[2rem] mx-auto w-full max-w-7xl my-10 ">
+  <h1 className="text-center font-bold text-2xl mb-[2rem]">FAQS</h1>
+
+  {faqs.map((faq, index) => (
+    <div key={index} className="w-full px-[2rem]">
+      
+  
+      {openIndex === index && (
+        <div className="bg-gray-100 p-4 rounded-lg shadow-lg text-gray-700 mb-2 whitespace-pre-line">
+          <h2 className="font-bold mb-2">{faq.question}</h2>
+          <p>{faq.answer}</p>
         </div>
-      ))}
+      )}
+
+      <div
+        className="bg-white p-[1rem] rounded-lg shadow-lg border border-gray-200 w-full cursor-pointer"
+        onClick={() =>
+          setOpenIndex(openIndex === index ? null : index)
+        }
+      >
+        {faq.question}
+      </div>
     </div>
+  ))}
+</div>
+
   );
 }
